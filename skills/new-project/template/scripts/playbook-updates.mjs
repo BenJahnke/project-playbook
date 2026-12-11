@@ -3,7 +3,7 @@
 // skill's local clone and reports the playbook commits since this project
 // last reviewed it, so each session starts by listing them for the user to
 // prioritize. The last-reviewed commit lives in AGENTS.md ("Last reviewed:
-// playbook commit `…`"); see its "Start of every session" section.
+// playbook commit `…`"); see its "Playbook" section.
 //
 // Output is a SessionStart hook JSON object: `systemMessage` is a one-line
 // notice for the user, `additionalContext` is the full list for Claude.
@@ -92,6 +92,6 @@ emit(
     `The cloudflare-playbook has ${count} new commit${count === 1 ? "" : "s"} under skills/ since this project last reviewed it (${marker}..${head}):`,
     commits,
     "",
-    `Before other work, follow AGENTS.md's "Start of every session" section: read \`git -C ~/.claude/skills/cloudflare-playbook diff ${marker}..HEAD -- :/skills/\`, then give the user a short list of the changes. For each, say whether it applies to this project (already handled, needs work, or needs a decision) with a suggested priority, and let them choose what to tackle. Don't apply changes unprompted. Afterwards, record anything that applies but isn't done in PLAN.md and update the "Last reviewed" commit in AGENTS.md to ${head}.`,
+    `Before other work, follow the session-start review in AGENTS.md's "Playbook" section: read \`git -C ~/.claude/skills/cloudflare-playbook diff ${marker}..HEAD -- :/skills/\`, then give the user a short list of the changes. For each, say whether it applies to this project (already handled, needs work, or needs a decision) with a suggested priority, and let them choose what to tackle. Don't apply changes unprompted. Afterwards, record anything that applies but isn't done in PLAN.md and update the "Last reviewed" commit in AGENTS.md to ${head}.`,
   ].join("\n"),
 );
